@@ -1,0 +1,454 @@
+<!-- ============================================================
+     NAVBAR
+============================================================ -->
+<nav class="navbar" [class.scrolled]="scrolled">
+  <div class="nav-container">
+    <div class="nav-logo" (click)="scrollTo('hero')">
+      <span class="logo-bracket">&lt;</span>
+      <span class="logo-text">MI</span>
+      <span class="logo-bracket">/&gt;</span>
+    </div>
+
+    <ul class="nav-links" [class.open]="menuOpen">
+      @for (link of [
+        {label:'About', id:'about'},
+        {label:'Skills', id:'skills'},
+        {label:'Experience', id:'experience'},
+        {label:'Project', id:'project'},
+        {label:'Achievements', id:'achievements'},
+        {label:'Contact', id:'contact'}
+      ]; track link.id) {
+        <li>
+          <a class="nav-link" [class.active]="activeSection === link.id"
+             (click)="scrollTo(link.id)">{{ link.label }}</a>
+        </li>
+      }
+      <li>
+        <a class="nav-cta" href="mailto:istikharansari791@gmail.com">Hire Me</a>
+      </li>
+    </ul>
+
+    <button class="hamburger" [class.open]="menuOpen" (click)="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section id="hero" class="hero">
+  <!-- Animated background particles -->
+  <div class="hero-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Available for opportunities
+    </div>
+
+    <h1 class="hero-name">
+      Hi, I'm <span class="gradient-text">Mo Istikhar</span>
+    </h1>
+
+    <div class="hero-role">
+      <span class="role-prefix">I'm a </span>
+      <span class="typed-text">{{ typedText }}</span>
+      <span class="cursor">|</span>
+    </div>
+
+    <p class="hero-desc">
+      Highly motivated Software Engineering student with a strong foundation in
+      <span class="highlight">Java</span>, <span class="highlight">Spring Boot</span>,
+      and <span class="highlight">MySQL</span>. Passionate about building scalable
+      backend systems and solving real-world problems.
+    </p>
+
+    <div class="hero-actions">
+      <button class="btn-primary" (click)="scrollTo('project')">
+        <span>View My Work</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <button class="btn-secondary" (click)="scrollTo('contact')">
+        <span>Contact Me</span>
+      </button>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">5★</span>
+        <span class="stat-label">HackerRank Java</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">1+</span>
+        <span class="stat-label">Projects Built</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">2+</span>
+        <span class="stat-label">Certifications</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="avatar-wrapper">
+      <div class="avatar-ring ring-1"></div>
+      <div class="avatar-ring ring-2"></div>
+      <div class="avatar-ring ring-3"></div>
+      <div class="avatar-inner">
+        <img src="profile.jpeg" alt="Mo Istikhar" class="avatar-photo" />
+      </div>
+      <!-- Floating tech badges -->
+      <div class="float-badge java">☕ Java</div>
+      <div class="float-badge spring">🍃 Spring</div>
+      <div class="float-badge mysql">🗄️ MySQL</div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator" (click)="scrollTo('about')">
+    <div class="scroll-mouse">
+      <div class="scroll-wheel"></div>
+    </div>
+    <span>Scroll down</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+============================================================ -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">01 // About Me</span>
+      <h2 class="section-title">Who I Am</h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="about-lead">
+          I'm a passionate <span class="highlight">4th-year B.Tech (IT) student</span>
+          at BIET Lucknow, with a deep love for backend development and building
+          efficient, scalable systems.
+        </p>
+        <p>
+          My journey started with Java and quickly evolved into mastering Spring Boot,
+          REST APIs, and database design with MySQL. I believe in writing clean,
+          maintainable code that solves real problems.
+        </p>
+        <p>
+          When I'm not coding, I'm sharpening my Java skills on HackerRank or
+          competing in college tournaments. I'm always hungry to learn and grow.
+        </p>
+
+        <div class="about-highlights">
+          <div class="highlight-item">
+            <span class="hi-icon">📍</span>
+            <span>Sitapur, Uttar Pradesh 261121</span>
+          </div>
+          <div class="highlight-item">
+            <span class="hi-icon">📧</span>
+            <a href="mailto:istikharansari791@gmail.com">istikharansari791&#64;gmail.com</a>
+          </div>
+          <div class="highlight-item">
+            <span class="hi-icon">📞</span>
+            <a href="tel:7052371297">7052371297</a>
+          </div>
+          <div class="highlight-item">
+            <span class="hi-icon">🔗</span>
+            <a href="https://www.linkedin.com/in/mo-istikhar-188015381" target="_blank" rel="noopener">LinkedIn Profile</a>
+          </div>
+          <div class="highlight-item">
+            <span class="hi-icon">🌐</span>
+            <span>Hindi & English</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-cards">
+        <div class="strength-card">
+          <h3>Strengths</h3>
+          <div class="strengths-grid">
+            @for (s of ['🤝 Team Player', '🔄 Multitasking', '💪 Never Give Up', '⚡ Quick Learner']; track s) {
+              <div class="strength-badge">{{ s }}</div>
+            }
+          </div>
+        </div>
+
+        <div class="education-mini">
+          <h3>Education</h3>
+          @for (edu of education; track edu.degree) {
+            <div class="edu-row">
+              <span class="edu-icon">{{ edu.icon }}</span>
+              <div>
+                <div class="edu-degree">{{ edu.degree }}</div>
+                <div class="edu-meta">{{ edu.institution }} · {{ edu.grade }}</div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SKILLS
+============================================================ -->
+<section id="skills" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">02 // Skills</span>
+      <h2 class="section-title">Tech Stack</h2>
+    </div>
+
+    <div class="skills-grid">
+      @for (skill of skills; track skill.name) {
+        <div class="skill-card">
+          <div class="skill-header">
+            <span class="skill-icon">{{ skill.icon }}</span>
+            <span class="skill-name">{{ skill.name }}</span>
+            <span class="skill-percent" [style.color]="skill.color">{{ skill.level }}%</span>
+          </div>
+          <div class="skill-bar-bg">
+            <div class="skill-bar" [style.width.%]="skill.level" [style.background]="skill.color"></div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="tech-tags">
+      <h3>Also Familiar With</h3>
+      <div class="tags-wrap">
+        @for (tag of ['Data Science', 'Python (Basics)', 'OOP', 'JDBC', 'Git', 'AWT/Swing', 'Agile']; track tag) {
+          <span class="tech-tag">{{ tag }}</span>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EXPERIENCE / CERTIFICATIONS
+============================================================ -->
+<section id="experience" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">03 // Experience</span>
+      <h2 class="section-title">Certifications & Training</h2>
+    </div>
+
+    <div class="timeline">
+      @for (exp of experiences; track exp.role; let i = $index) {
+        <div class="timeline-item" [class.right]="i % 2 !== 0">
+          <div class="timeline-dot" [style.background]="exp.color">
+            {{ exp.icon }}
+          </div>
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <span class="timeline-duration" [style.color]="exp.color">{{ exp.duration }}</span>
+            </div>
+            <h3 class="timeline-role">{{ exp.role }}</h3>
+            <p class="timeline-company">{{ exp.company }}</p>
+            <p class="timeline-desc">{{ exp.desc }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROJECT
+============================================================ -->
+<section id="project" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">04 // Projects</span>
+      <h2 class="section-title">Featured Project</h2>
+    </div>
+
+    <div class="project-showcase">
+      <div class="project-visual">
+        <div class="project-mockup">
+          <div class="mockup-header">
+            <div class="mockup-dot red"></div>
+            <div class="mockup-dot yellow"></div>
+            <div class="mockup-dot green"></div>
+            <span class="mockup-title">HospitalMS.java</span>
+          </div>
+          <div class="mockup-code">
+            <pre><code><span class="c-kw">@RestController</span>
+<span class="c-kw">public class</span> <span class="c-cls">PatientController</span> &#123;
+
+  <span class="c-kw">@Autowired</span>
+  <span class="c-kw">private</span> PatientService service;
+
+  <span class="c-kw">@PostMapping</span>(<span class="c-str">"/register"</span>)
+  <span class="c-kw">public</span> ResponseEntity&lt;Patient&gt;
+    register(<span class="c-kw">@RequestBody</span>
+             Patient patient) &#123;
+    <span class="c-kw">return</span> ResponseEntity.ok(
+      service.save(patient));
+  &#125;
+&#125;</code></pre>
+          </div>
+        </div>
+        <div class="project-icon-big">🏥</div>
+      </div>
+
+      <div class="project-info">
+        <div class="project-badge" [style.color]="project.color">Featured Project</div>
+        <h3 class="project-title">{{ project.title }}</h3>
+        <p class="project-desc">{{ project.desc }}</p>
+        <p class="project-desc">{{ project.longDesc }}</p>
+
+        <div class="project-features">
+          <h4>Key Features</h4>
+          <ul>
+            @for (f of project.features; track f) {
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#43e97b" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                {{ f }}
+              </li>
+            }
+          </ul>
+        </div>
+
+        <div class="project-tech">
+          @for (t of project.technologies; track t) {
+            <span class="tech-pill">{{ t }}</span>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ACHIEVEMENTS
+============================================================ -->
+<section id="achievements" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">05 // Achievements</span>
+      <h2 class="section-title">Milestones & Awards</h2>
+    </div>
+
+    <div class="achievements-grid">
+      @for (ach of achievements; track ach.title) {
+        <div class="achievement-card">
+          <div class="ach-glow" [style.background]="ach.color"></div>
+          <div class="ach-icon">{{ ach.icon }}</div>
+          <div class="ach-content">
+            <h3 class="ach-title" [style.color]="ach.color">{{ ach.title }}</h3>
+            <p class="ach-platform">{{ ach.platform }}</p>
+            <p class="ach-desc">{{ ach.desc }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+============================================================ -->
+<section id="contact" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">06 // Contact</span>
+      <h2 class="section-title">Let's Connect</h2>
+      <p class="section-subtitle">
+        I'm actively looking for new opportunities. Whether you have a question or
+        just want to say hi — my inbox is open!
+      </p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-cards">
+        <a href="mailto:istikharansari791@gmail.com" class="contact-card">
+          <div class="contact-card-icon email-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+          </div>
+          <div>
+            <h4>Email</h4>
+            <p>istikharansari791&#64;gmail.com</p>
+          </div>
+        </a>
+
+        <a href="tel:7052371297" class="contact-card">
+          <div class="contact-card-icon phone-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <h4>Phone</h4>
+            <p>+91 7052371297</p>
+          </div>
+        </a>
+
+        <a href="https://www.linkedin.com/in/mo-istikhar-188015381" target="_blank" rel="noopener" class="contact-card">
+          <div class="contact-card-icon linkedin-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zm2-5a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg>
+          </div>
+          <div>
+            <h4>LinkedIn</h4>
+            <p>mo-istikhar-188015381</p>
+          </div>
+        </a>
+
+        <div class="contact-card location-card">
+          <div class="contact-card-icon location-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <h4>Location</h4>
+            <p>Sitapur, Uttar Pradesh</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-message">
+        <div class="message-card">
+          <div class="message-icon">💬</div>
+          <h3>Open to Work</h3>
+          <p>
+            I'm currently seeking full-time roles or internships as a
+            <strong>Java / Spring Boot Developer</strong> or
+            <strong>Backend Engineer</strong>.
+          </p>
+          <p class="msg-note">
+            Let's build something amazing together!
+          </p>
+          <a href="mailto:istikharansari791@gmail.com" class="btn-primary btn-full">
+            <span>Send Me an Email</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-logo">
+      <span class="logo-bracket">&lt;</span>
+      <span class="logo-text">Mo Istikhar</span>
+      <span class="logo-bracket">/&gt;</span>
+    </div>
+    <p class="footer-text">
+      Designed & Built by <span class="gradient-text">Mo Istikhar</span> · {{ currentYear }}
+    </p>
+    <p class="footer-sub">Java Developer · Spring Boot · Backend Engineering</p>
+  </div>
+</footer>
